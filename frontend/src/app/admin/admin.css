@@ -35,4 +35,5 @@ form .error { margin: 0; }
 .project { display: grid; gap: 16px; padding: 20px 0 12px; border-top: 1px solid var(--hair); }
 .project .link, .add { justify-self: start; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }.btn.remove { border-color: #a3200c; color: #a3200c; }
+.btn.remove:hover { background: #a3200c; color: #fff; }

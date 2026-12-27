@@ -168,9 +168,11 @@
         <p class="hint">PDF olmalı. CV'yi siteye giren herkes açabilir; telefon ve ev adresi gibi bilgileri çıkarmayı düşünün.</p>
         @if (profile()?.hasCv) {
           <div class="actions">
+            <button type="button" class="btn remove" [disabled]="busy()" (click)="removeCv()">CV'yi kaldır</button>
             <a href="/api/cv" target="_blank" rel="noopener">Yüklü CV'yi aç</a>
-            <button type="button" class="link danger" [disabled]="busy()" (click)="removeCv()">CV'yi kaldır</button>
           </div>
+        } @else {
+          <p class="hint" role="status">Şu an sitede CV yok. "CV'mi aç" düğmesi ziyaretçilere görünmüyor.</p>
         }
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
         <div class="actions">
