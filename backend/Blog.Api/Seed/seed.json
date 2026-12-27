@@ -1,0 +1,78 @@
+{
+  "profile": {
+    "about": "Örnek metin: Web ve mobil uygulamalar geliştiren bir yazılım geliştiricisiyim. Fikir aşamasından yayına kadar projelerin her adımında görev alıyorum. Bu bölümü yönetim panelindeki \"Hakkımda ve CV\" sayfasından kendi metninizle değiştirin.",
+    "skills": "Programlama dilleri: C#, TypeScript, SQL\nFramework ve kütüphaneler: .NET, Angular\nVeritabanı: SQL Server, Entity Framework\nAraçlar: Git, Docker\nYabancı dil: İngilizce (örnek seviye)",
+    "gitHubLinks": "https://github.com/nurcoer"
+  },
+  "entries": [
+    { "entry": { "kind": "School", "title": "Örnek Üniversitesi", "subtitle": "Bilgisayar Mühendisliği", "date": "2019-06-30", "summary": "2015-2019, örnek eğitim kaydı.", "isPublished": true } },
+    { "entry": { "kind": "Job", "title": "Deneme Bilişim", "subtitle": "Yaz stajı", "date": "2018-07-01", "endDate": "2018-08-31", "isPublished": true } },
+    {
+      "entry": {
+        "kind": "Job", "title": "Demo Teknoloji", "subtitle": "Junior Developer", "date": "2019-09-01", "endDate": "2022-02-28", "isPublished": true,
+        "summary": "Örnek firma. Küçük bir ekipte kurum içi uygulamalar geliştirildi.",
+        "projects": [
+          { "title": "Stok takip uygulaması", "technologies": "C#, MVC, SQL Server", "description": "Örnek proje. Depodaki ürünlerin giriş ve çıkışlarını izler, azalan ürünler için uyarı verir." },
+          { "title": "Randevu sistemi", "technologies": ".NET, Bootstrap", "description": "Örnek proje. Müşterilerin çevrim içi randevu almasını ve personelin takvimini yönetmesini sağlar." }
+        ]
+      }
+    },
+    {
+      "entry": {
+        "kind": "Job", "title": "Örnek Yazılım", "subtitle": "Full Stack Developer", "date": "2022-03-01", "isPublished": true,
+        "summary": "Örnek firma. Ayrılış tarihi boş bırakıldığı için çizelgenin en üstünde görünür.",
+        "projects": [
+          { "title": "Sipariş yönetim paneli", "technologies": ".NET, Angular, SQL Server", "description": "Örnek proje. Siparişlerin alınmasından teslimata kadar bütün adımlarını tek ekranda toplar." },
+          { "title": "Saha ekibi mobil uygulaması", "technologies": ".NET MAUI, SignalR", "description": "Örnek proje. Saha çalışanlarına anlık görev atar ve tamamlanan işleri raporlar." }
+        ]
+      }
+    },
+    { "entry": { "kind": "Course", "title": "Veritabanı Temelleri", "subtitle": "Örnek Akademi", "date": "2018-01-01", "isPublished": true } },
+    { "entry": { "kind": "Course", "title": "Web Geliştirmeye Giriş", "subtitle": "Örnek Akademi", "date": "2018-01-01", "isPublished": true } },
+    { "entry": { "kind": "Course", "title": "İleri C#", "subtitle": "Demo Eğitim Merkezi", "date": "2020-01-01", "isPublished": true } },
+    { "entry": { "kind": "Course", "title": "Modern Arayüz Geliştirme", "subtitle": "Demo Eğitim Merkezi", "date": "2020-01-01", "isPublished": true } },
+    { "entry": { "kind": "Bootcamp", "title": "Örnek Full Stack Bootcamp", "subtitle": "Deneme Topluluğu", "date": "2021-01-01", "isPublished": true } },
+    { "entry": { "kind": "Event", "title": "Örnek Yazılım Zirvesi", "subtitle": "Demo Kongre Merkezi", "date": "2019-01-01", "isPublished": true } },
+    { "entry": { "kind": "Event", "title": "Deneme Fikir Maratonu", "subtitle": "Örnek Topluluk", "date": "2020-01-01", "isPublished": true } },
+    {
+      "entry": {
+        "kind": "Course", "title": "Kurs ve bootcamp projeleri", "date": "2021-01-01", "isPublished": true,
+        "projects": [
+          { "title": "Phone Directory", "technologies": ".NET Core, Angular", "repoUrl": "https://github.com/nurcoer/PhoneDirectory" },
+          { "title": "Recap Project", "technologies": ".NET Core, Angular", "repoUrl": "https://github.com/nurcoer/RecapProject" },
+          { "title": "Word Derivation", "technologies": "JavaScript", "repoUrl": "https://github.com/nurcoer/WordDerivation" },
+          { "title": "Animal App", "technologies": "JavaScript", "repoUrl": "https://github.com/nurcoer/3hafta-odev-nurcoer" },
+          { "title": "Pomodoro App", "technologies": "JavaScript", "repoUrl": "https://github.com/nurcoer/5hafta-odev-nurcoer" },
+          { "title": "Sales Panel App", "technologies": "ASP.NET", "repoUrl": "https://github.com/nurcoer/SalesPanelApp" },
+          { "title": "NorthwindRedux", "technologies": "ReactJS", "description": "Örnek alışveriş sitesi.", "repoUrl": "https://github.com/nurcoer/reactjsExample_nortwindRedux" }
+        ]
+      }
+    },
+    {
+      "entry": {
+        "kind": "Project", "title": "Manisa Dağcılık", "date": "2026-11-29", "tags": "JavaScript, Node.js", "isPublished": true,
+        "summary": "Dağcılık kulübü için Türkçe ve İngilizce web sitesi ile yönetim paneli. Faaliyet kayıtları, ekipman takibi, galeri ve QR ile fotoğraf yükleme tek panelden yönetiliyor.",
+        "development": "AiAssisted", "repoUrl": "https://github.com/nurcoer/DagcilikWebPanel"
+      },
+      "images": ["dagcilik-1.jpg", "dagcilik-2.jpg", "dagcilik-3.jpg"]
+    },
+    {
+      "entry": {
+        "kind": "Game", "title": "Bin Tanrının Arısı", "date": "2026-12-26", "tags": "JavaScript, Canvas", "isPublished": true,
+        "summary": "Antik Anadolu tanrılarını anlatan hikâye ve bulmaca oyunu. Küçük bir arıyı uçurun, dostu Telipinu için başak arayın ve her bölümde bir Hitit, Hurri ya da Frig mitini çözün.",
+        "development": "AiAssisted", "repoUrl": "https://github.com/nurcoer/bin-tanrinin-arisi"
+      },
+      "package": "bin-tanrinin-arisi",
+      "images": ["ari-1.jpg", "ari-2.jpg", "ari-3.jpg"]
+    },
+    {
+      "entry": {
+        "kind": "Project", "title": "Blog", "date": "2026-12-27", "tags": "C#, .NET, Angular, SQL Server", "isPublished": true,
+        "summary": "Şu an gezdiğiniz site. İş deneyimlerini, kursları, oyunları ve projeleri zaman çizelgesinde toplayan, yönetim panelli kişisel blog.",
+        "body": "Bu çizelgedeki her şey yönetim panelinden eklenir. Adres çubuğuna `/yonetim` yazarak panele girebilirsiniz.\n\n## Oyun eklemek\n\nOyununuzun **web sürümünü** yükleyin. Tek bir `.html` dosyası ya da içinde `index.html` bulunan bir `.zip` yeterli. Unity, Godot ve Phaser gibi araçların web çıktısı bu biçimdedir.\n\n## Proje eklemek\n\nProje zaten yayındaysa adresini yazın, ziyaretçi tıklayınca yeni sekmede açılır. Yayında değilse oyun gibi dosya olarak yükleyin, blogun içinde açılır.",
+        "development": "AiAssisted", "repoUrl": "https://github.com/nurcoer/Blog"
+      },
+      "images": ["blog-1.jpg", "blog-2.jpg", "blog-3.jpg"]
+    }
+  ]
+}

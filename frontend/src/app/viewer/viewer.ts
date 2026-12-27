@@ -56,12 +56,12 @@ export class Viewer {
     try {
       const entry = await this.blog.get(slug);
       this.title.set(entry.title);
-      this.pageTitle.setTitle(`${entry.title} | NurBlog`);
+      this.pageTitle.setTitle(`${entry.title} | Blog`);
       // Yalnızca kendi içerik klasörümüzdeki adreslere güvenilir.
       if (isHosted(entry.launchUrl)) {
         // Oyun önceki kaydını adresin bu kısmından okur (bkz. ContentStore.StorageShim).
         const saved = localStorage.getItem(this.saveKey());
-        const hash = saved ? '#nurblog=' + encodeURIComponent(saved) : '';
+        const hash = saved ? '#blog=' + encodeURIComponent(saved) : '';
         this.src.set(this.sanitizer.bypassSecurityTrustResourceUrl(entry.launchUrl + hash));
       }
       else this.error.set('Bu kaydın burada açılacak bir sayfası yok.');
@@ -73,7 +73,7 @@ export class Viewer {
 
   /** Yalıtılmış oyunun skor ve ilerlemesini bu tarayıcıda, kendi anahtarı altında saklar. */
   protected keep(event: MessageEvent) {
-    const data = event.data?.nurblogSave;
+    const data = event.data?.blogSave;
     if (!data || typeof data !== 'object' || event.source !== this.frame()?.nativeElement.contentWindow) return;
     const json = JSON.stringify(data);
     if (json.length > 1_000_000) return;
@@ -85,7 +85,7 @@ export class Viewer {
   }
 
   private saveKey() {
-    return `nurblog-kayit:${this.slug()}`;
+    return `blog-kayit:${this.slug()}`;
   }
 
   protected async fullscreen() {

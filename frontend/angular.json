@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "nurblog-web": {
+    "blog-web": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -82,10 +82,10 @@
           "options": { "proxyConfig": "proxy.conf.json" },
           "configurations": {
             "production": {
-              "buildTarget": "nurblog-web:build:production"
+              "buildTarget": "blog-web:build:production"
             },
             "development": {
-              "buildTarget": "nurblog-web:build:development"
+              "buildTarget": "blog-web:build:development"
             }
           },
           "defaultConfiguration": "development"

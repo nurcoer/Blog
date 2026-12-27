@@ -115,7 +115,7 @@ export class Article {
     try {
       const entry = await this.blog.get(slug);
       this.entry.set(entry);
-      this.pageTitle.setTitle(`${entry.title} | NurBlog`);
+      this.pageTitle.setTitle(`${entry.title} | Blog`);
     } catch (e) {
       const missing = e instanceof HttpErrorResponse && e.status === 404;
       this.error.set(missing ? 'Bu kayıt bulunamadı ya da yayından kaldırıldı.' : 'Yazı yüklenemedi. Biraz sonra yeniden deneyin.');

@@ -1,13 +1,13 @@
-# NurBlog
+# Blog
 
 Oyun, proje ve yazıların zaman çizelgesinde yayınlandığı blog.
 
-- `backend/NurBlog.Api`: C# / .NET 10, EF Core, SQL Server. MVC yapısında: `Controllers` istekleri karşılar, `Services` iş kurallarını, `Models` verileri tutar
+- `backend/Blog.Api`: C# / .NET 10, EF Core, SQL Server. MVC yapısında: `Controllers` istekleri karşılar, `Services` iş kurallarını, `Models` verileri tutar
 - `frontend`: Angular 22, MVC'nin View katmanı
 
 ## Çalıştırma
 
-`baslat.cmd` dosyasına çift tıklayın. Site http://localhost:4200 adresinde açılır. Veritabanı (LocalDB, `NurBlog`) ilk açılışta oluşur.
+`baslat.cmd` dosyasına çift tıklayın. Site http://localhost:4200 adresinde açılır. Veritabanı (LocalDB, `Blog`) ilk açılışta oluşur.
 
 İlk iş olarak http://localhost:4200/yonetim adresinde yönetici parolanızı belirleyin.
 
@@ -22,9 +22,10 @@ Oyun, proje ve yazıların zaman çizelgesinde yayınlandığı blog.
 | `Content__Path` | Yüklenen dosyaların klasörü. `yayin` dışında kalıcı bir yer seçin ve yedekleyin |
 | `SeedSamples` | `false` ise örnek kayıtlar eklenmez |
 
-Uygulamayı `yayin` klasörünün içinden `dotnet NurBlog.Api.dll` ile ya da IIS üzerinden, HTTPS arkasında çalıştırın.
+Uygulamayı `yayin` klasörünün içinden `dotnet Blog.Api.dll` ile ya da IIS üzerinden, HTTPS arkasında çalıştırın.
 
 ## Bilinmesi gerekenler
 
 - Yüklenen oyunlar güvenlik için yalıtılmış çalışır, blogun oturumuna erişemez. Oyunların `localStorage` kayıtlarını (skor, ilerleme) görüntüleyici ziyaretçinin tarayıcısında oyun başına ayrı saklar.
-- Model değişince: `dotnet ef migrations add Ad -p backend/NurBlog.Api -o Data/Migrations`
+- Model değişince: `dotnet ef migrations add Ad -p backend/Blog.Api -o Data/Migrations`
+- Örnek içerik `backend/Blog.Api/Seed` klasöründedir ve yalnızca veritabanı ilk oluştuğunda yüklenir. Firma, okul, kurs ve etkinlik kayıtları kurgudur.
