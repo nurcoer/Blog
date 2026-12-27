@@ -37,3 +37,6 @@ form .error { margin: 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 @media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }.btn.remove { border-color: #a3200c; color: #a3200c; }
 .btn.remove:hover { background: #a3200c; color: #fff; }
+.field { display: grid; gap: 6px; }
+.file { display: flex; flex-wrap: wrap; gap: 12px; }
+.file input { flex: 1 1 260px; width: auto; }

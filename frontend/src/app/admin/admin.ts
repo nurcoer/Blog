@@ -51,6 +51,7 @@ export class Admin {
   });
   protected readonly profile = signal<Profile | null>(null);
   protected readonly profileForm = this.fb.group({ about: '', skills: '', gitHubLinks: '' });
+  protected readonly cvPicked = signal(false);
   private readonly cvInput = viewChild<ElementRef<HTMLInputElement>>('cv');
   private readonly packageInput = viewChild<ElementRef<HTMLInputElement>>('package');
   private readonly imagesInput = viewChild<ElementRef<HTMLInputElement>>('images');
@@ -128,6 +129,7 @@ export class Admin {
 
   private showProfile(p: Profile) {
     this.profile.set(p);
+    this.cvPicked.set(false);
     this.profileForm.setValue({ about: p.about, skills: p.skills, gitHubLinks: p.gitHubLinks.join('\n') });
   }
 
@@ -152,8 +154,14 @@ export class Admin {
     });
   }
 
+  /** Önce henüz kaydedilmemiş seçimi geri alır; seçim yoksa sitedeki CV'yi siler. */
   protected removeCv() {
-    return this.run(async () => {
+    if (this.cvPicked()) {
+      this.cvInput()!.nativeElement.value = '';
+      this.cvPicked.set(false);
+      return;
+    }
+    void this.run(async () => {
       const p = await firstValueFrom(this.http.delete<Profile>('/api/admin/profile/cv'));
       this.profile.set(p);
     });

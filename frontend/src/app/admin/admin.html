@@ -164,16 +164,25 @@
         <p class="hint">Her satıra bir grup yazın: önce grup adı ve iki nokta, sonra virgülle ayrılmış yetkinlikler.</p>
         <label>GitHub adresleri <textarea formControlName="gitHubLinks" rows="4" placeholder="https://github.com/kullanici"></textarea></label>
         <p class="hint">Her satıra bir adres. Profiliniz ya da tek tek depolar olabilir.</p>
-        <label>CV <input #cv type="file" accept=".pdf" /></label>
-        <p class="hint">PDF olmalı. CV'yi siteye giren herkes açabilir; telefon ve ev adresi gibi bilgileri çıkarmayı düşünün.</p>
-        @if (profile()?.hasCv) {
-          <div class="actions">
-            <button type="button" class="btn remove" [disabled]="busy()" (click)="removeCv()">CV'yi kaldır</button>
-            <a href="/api/cv" target="_blank" rel="noopener">Yüklü CV'yi aç</a>
+        <div class="field">
+          <label for="cv">CV</label>
+          <div class="file">
+            <input #cv id="cv" type="file" accept=".pdf" (change)="cvPicked.set(!!cv.files?.length)" />
+            @if (cvPicked() || profile()?.hasCv) {
+              <button type="button" class="btn remove" [disabled]="busy()" (click)="removeCv()">CV'yi kaldır</button>
+            }
           </div>
-        } @else {
-          <p class="hint" role="status">Şu an sitede CV yok. "CV'mi aç" düğmesi ziyaretçilere görünmüyor.</p>
-        }
+        </div>
+        <p class="hint" role="status">
+          @if (cvPicked()) {
+            Seçtiğiniz CV, "Kaydet"e basınca siteye yüklenir.
+          } @else if (profile()?.hasCv) {
+            Sitede bir CV yüklü. <a href="/api/cv" target="_blank" rel="noopener">Yüklü CV'yi aç</a>
+          } @else {
+            Şu an sitede CV yok. "CV'mi aç" düğmesi ziyaretçilere görünmüyor.
+          }
+        </p>
+        <p class="hint">PDF olmalı. CV'yi siteye giren herkes açabilir; telefon ve ev adresi gibi bilgileri çıkarmayı düşünün.</p>
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
         <div class="actions">
           <button class="btn main" type="submit" [disabled]="busy()">{{ busy() ? 'Kaydediliyor…' : 'Kaydet' }}</button>
