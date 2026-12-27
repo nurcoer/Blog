@@ -37,6 +37,7 @@ public class BlogDb(DbContextOptions<BlogDb> options) : DbContext(options)
         b.Entity<Profile>(p =>
         {
             p.Property(x => x.Id).ValueGeneratedNever();
+            p.Property(x => x.About).HasMaxLength(1000);
             p.Property(x => x.CvUrl).HasMaxLength(600);
         });
         b.Entity<AdminUser>().Property(x => x.Id).ValueGeneratedNever();

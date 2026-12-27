@@ -19,7 +19,7 @@
       <div class="head">
         <h1>Kayıtlar</h1>
         <div class="actions">
-          <button class="btn" type="button" (click)="openProfile()">Yetkinlik, CV, GitHub</button>
+          <button class="btn" type="button" (click)="openProfile()">Hakkımda ve CV</button>
           <button class="btn main" type="button" (click)="edit(null)">Yeni kayıt</button>
         </div>
       </div>
@@ -156,8 +156,10 @@
       </form>
     }
     @case ('profile') {
-      <h1>Yetkinlik, CV ve GitHub</h1>
+      <h1>Hakkımda, yetkinlik, CV ve GitHub</h1>
       <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <label>Hakkımda <textarea formControlName="about" rows="6" maxlength="1000"></textarea></label>
+        <p class="hint">Ana sayfanın girişinde görünür. Boş bırakırsanız bölüm gizlenir.</p>
         <label>Yetkinlikler <textarea formControlName="skills" rows="7" placeholder="Backend: C#, .NET, SQL Server"></textarea></label>
         <p class="hint">Her satıra bir grup yazın: önce grup adı ve iki nokta, sonra virgülle ayrılmış yetkinlikler.</p>
         <label>GitHub adresleri <textarea formControlName="gitHubLinks" rows="4" placeholder="https://github.com/kullanici"></textarea></label>

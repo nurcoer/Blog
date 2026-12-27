@@ -50,7 +50,7 @@ export class Admin {
     isPublished: true,
   });
   protected readonly profile = signal<Profile | null>(null);
-  protected readonly profileForm = this.fb.group({ skills: '', gitHubLinks: '' });
+  protected readonly profileForm = this.fb.group({ about: '', skills: '', gitHubLinks: '' });
   private readonly cvInput = viewChild<ElementRef<HTMLInputElement>>('cv');
   private readonly packageInput = viewChild<ElementRef<HTMLInputElement>>('package');
   private readonly imagesInput = viewChild<ElementRef<HTMLInputElement>>('images');
@@ -128,7 +128,7 @@ export class Admin {
 
   private showProfile(p: Profile) {
     this.profile.set(p);
-    this.profileForm.setValue({ skills: p.skills, gitHubLinks: p.gitHubLinks.join('\n') });
+    this.profileForm.setValue({ about: p.about, skills: p.skills, gitHubLinks: p.gitHubLinks.join('\n') });
   }
 
   protected saveProfile() {
@@ -141,7 +141,7 @@ export class Admin {
         await firstValueFrom(this.http.post<Profile>('/api/admin/profile/cv', data));
       }
       await this.showList();
-      this.notice.set('Yetkinlikler, CV ve GitHub bilgileri kaydedildi.');
+      this.notice.set('Hakkımda, yetkinlik, CV ve GitHub bilgileri kaydedildi.');
     });
   }
 

@@ -48,6 +48,7 @@ export interface JobProject {
 }
 
 export interface Profile {
+  about: string;
   skills: string;
   gitHubLinks: string[];
   hasCv: boolean;

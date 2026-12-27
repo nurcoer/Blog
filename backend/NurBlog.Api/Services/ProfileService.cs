@@ -19,8 +19,10 @@ public class ProfileService(BlogDb db, ContentStore store)
 
     public async Task<ProfileView> UpdateAsync(ProfileInput input)
     {
+        if (input.About?.Length > 1000) throw new UserInputException("Hakkımda metni en fazla 1000 karakter olabilir.");
         var links = Lines(input.GitHubLinks).Select(GitHubLink.Parse).ToList();
         var profile = await GetOrAddAsync();
+        profile.About = input.About?.Trim() ?? "";
         profile.Skills = string.Join('\n', Lines(input.Skills));
         profile.GitHubLinks = string.Join('\n', links);
         await db.SaveChangesAsync();
@@ -45,7 +47,7 @@ public class ProfileService(BlogDb db, ContentStore store)
         return View(profile);
     }
 
-    private static ProfileView View(Profile? p) => new(p?.Skills ?? "", Lines(p?.GitHubLinks), p?.CvUrl is not null);
+    private static ProfileView View(Profile? p) => new(p?.About ?? "", p?.Skills ?? "", Lines(p?.GitHubLinks), p?.CvUrl is not null);
 
     private static string[] Lines(string? text) =>
         (text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

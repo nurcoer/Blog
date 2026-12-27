@@ -1,21 +1,33 @@
 <header class="hero">
   <div class="wrap bar">
     <a class="brand" routerLink="/">NurBlog</a>
-    @if (skills().length) { <a class="jump" routerLink="/" fragment="yetkinlikler">Yetkinlikler</a> }
+    @if (skills().length) {
+      <a class="jump" routerLink="/" fragment="yetkinlikler">Yetkinlikler</a>
+    }
   </div>
   <div class="wrap intro">
     <h1>Çalıştığım yerler, yaptığım oyunlar ve projeler.</h1>
-    <p>Hepsi tarih sırasıyla aşağıda. Oyunlar burada, tarayıcıda açılır.</p>
-    @if (blog.profile()?.hasCv || gitHub().length) {
-      <div class="links">
-        @if (blog.profile()?.hasCv) {
-          <a class="btn light" href="/api/cv" target="_blank" rel="noopener">CV'mi aç (PDF)</a>
-        }
-        @for (g of gitHub(); track g.url) {
-          <a class="gh" [href]="g.url" target="_blank" rel="noopener">{{ g.label }}</a>
+    <div class="cols">
+      <div>
+        <p>Hepsi tarih sırasıyla aşağıda. Oyunlar burada, tarayıcıda açılır.</p>
+        @if (blog.profile()?.hasCv || gitHub().length) {
+          <div class="links">
+            @if (blog.profile()?.hasCv) {
+              <a class="btn light" href="/api/cv" target="_blank" rel="noopener">CV'mi aç (PDF)</a>
+            }
+            @for (g of gitHub(); track g.url) {
+              <a class="gh" [href]="g.url" target="_blank" rel="noopener">{{ g.label }}</a>
+            }
+          </div>
         }
       </div>
-    }
+      @if (blog.profile()?.about; as about) {
+        <section class="about" aria-labelledby="hakkimda">
+          <h2 id="hakkimda">Hakkımda</h2>
+          <p>{{ about }}</p>
+        </section>
+      }
+    </div>
   </div>
   <div class="wrap lead" aria-hidden="true"><i></i></div>
 </header>
@@ -31,7 +43,9 @@
     <div class="track" #track>
       <div class="rail" aria-hidden="true"><i></i></div>
       <aside class="when">
-        @if (dial(); as d) { <app-year-dial [date]="d.date" [yearOnly]="d.yearOnly" /> }
+        @if (dial(); as d) {
+          <app-year-dial [date]="d.date" [yearOnly]="d.yearOnly" />
+        }
       </aside>
 
       <div class="flow">
@@ -54,7 +68,12 @@
           @for (g of groups(); track g.key) {
             <li class="stop">
               <span class="node" aria-hidden="true"></span>
-              <h2>{{ g.heading }}@if (g.year) { <span>{{ g.year }}</span> }</h2>
+              <h2>
+                {{ g.heading }}
+                @if (g.year) {
+                  <span>{{ g.year }}</span>
+                }
+              </h2>
               <ul class="items">
                 @for (e of g.items; track e.id) {
                   @if (showsCover(e)) {
@@ -68,25 +87,39 @@
                       </div>
                       <div class="copy">
                         <h3>{{ e.title }}</h3>
-                        @if (e.development; as d) { <p class="made" [class.ai]="d === 'AiAssisted'">{{ developmentLabel[d] }}</p> }
+                        @if (e.development; as d) {
+                          <p class="made" [class.ai]="d === 'AiAssisted'">{{ developmentLabel[d] }}</p>
+                        }
                         <p class="sub">
-                          @if (years(e)) { {{ e.subtitle }} } @else {
+                          @if (years(e)) {
+                            {{ e.subtitle }}
+                          } @else {
                             <time [attr.datetime]="e.date">{{ e.date | date: 'd MMMM y' }}</time>
                           }
                         </p>
-                        @if (e.summary) { <p class="summary">{{ e.summary }}</p> }
+                        @if (e.summary) {
+                          <p class="summary">{{ e.summary }}</p>
+                        }
                         @if (e.tags) {
                           <ul class="tags" aria-label="Etiketler">
-                            @for (t of tags(e.tags); track t) { <li>{{ t }}</li> }
+                            @for (t of tags(e.tags); track t) {
+                              <li>{{ t }}</li>
+                            }
                           </ul>
                         }
                         <div class="actions">
                           @if (e.launchUrl) {
                             @if (isHosted(e.launchUrl)) {
-                              <a class="btn main" [routerLink]="['/ac', e.slug]" [attr.aria-label]="e.title + (e.kind === 'Game' ? ' oyununu oyna' : ' sayfasını aç')">
+                              <a
+                                class="btn main"
+                                [routerLink]="['/ac', e.slug]"
+                                [attr.aria-label]="e.title + (e.kind === 'Game' ? ' oyununu oyna' : ' sayfasını aç')"
+                              >
                                 @if (e.kind === 'Game') {
                                   <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg> Oyna
-                                } @else { Projeyi aç }
+                                } @else {
+                                  Projeyi aç
+                                }
                               </a>
                             } @else {
                               <a class="btn main" [href]="e.launchUrl" target="_blank" rel="noopener">
@@ -95,10 +128,15 @@
                             }
                           }
                           @if (e.repoUrl) {
-                            <a class="more" [href]="e.repoUrl" target="_blank" rel="noopener">GitHub<span class="sr">: {{ e.title }} (yeni sekmede)</span></a>
+                            <a class="more" [href]="e.repoUrl" target="_blank" rel="noopener"
+                              >GitHub<span class="sr">: {{ e.title }} (yeni sekmede)</span></a
+                            >
                           }
                           @if (e.hasBody) {
-                            <a [class.btn]="!e.launchUrl" [class.more]="e.launchUrl" [routerLink]="['/kayit', e.slug]">{{ e.kind === 'Post' ? 'Yazıyı oku' : e.kind === 'Project' ? 'Nasıl çalışır?' : 'Ayrıntılar' }}<span class="sr">: {{ e.title }}</span></a>
+                            <a [class.btn]="!e.launchUrl" [class.more]="e.launchUrl" [routerLink]="['/kayit', e.slug]"
+                              >{{ e.kind === 'Post' ? 'Yazıyı oku' : e.kind === 'Project' ? 'Nasıl çalışır?' : 'Ayrıntılar'
+                              }}<span class="sr">: {{ e.title }}</span></a
+                            >
                           }
                         </div>
                       </div>
@@ -107,30 +145,54 @@
                     <li class="item row">
                       <div>
                         <h3>{{ e.title }}</h3>
-                        @if (period(e, g); as y) { <p class="period">{{ y }}</p> }
+                        @if (period(e, g); as y) {
+                          <p class="period">{{ y }}</p>
+                        }
                         @if (e.subtitle || e.kind === 'Bootcamp') {
                           <p class="sub">{{ e.kind === 'Bootcamp' ? (e.subtitle ? 'Bootcamp, ' + e.subtitle : 'Bootcamp') : e.subtitle }}</p>
                         }
-                        @if (!years(e)) { <p class="sub"><time [attr.datetime]="e.date">{{ e.date | date: 'd MMMM y' }}</time></p> }
-                        @if (e.summary && e.kind !== 'Job') { <p class="summary">{{ e.summary }}</p> }
+                        @if (!years(e)) {
+                          <p class="sub">
+                            <time [attr.datetime]="e.date">{{ e.date | date: 'd MMMM y' }}</time>
+                          </p>
+                        }
+                        @if (e.summary && e.kind !== 'Job') {
+                          <p class="summary">{{ e.summary }}</p>
+                        }
                         @if (e.projects.length && e.kind !== 'Job') {
                           <ul class="built" aria-label="Projeler">
                             @for (p of e.projects; track $index) {
                               <li>
                                 {{ p.title }}
-                                @if (p.repoUrl) { <a [href]="p.repoUrl" target="_blank" rel="noopener">GitHub<span class="sr">: {{ p.title }} (yeni sekmede)</span></a> }
+                                @if (p.repoUrl) {
+                                  <a [href]="p.repoUrl" target="_blank" rel="noopener"
+                                    >GitHub<span class="sr">: {{ p.title }} (yeni sekmede)</span></a
+                                  >
+                                }
                               </li>
                             }
                           </ul>
                         }
                         @if (e.tags) {
                           <ul class="tags" aria-label="Etiketler">
-                            @for (t of tags(e.tags); track t) { <li>{{ t }}</li> }
+                            @for (t of tags(e.tags); track t) {
+                              <li>{{ t }}</li>
+                            }
                           </ul>
                         }
                       </div>
                       @if (e.hasBody) {
-                        <a class="more" [routerLink]="['/kayit', e.slug]">{{ e.kind === 'Post' ? 'Yazıyı oku' : e.kind === 'Job' ? 'Firmada üsrinde  çalıştıgım projeler' : e.projects.length ? 'Proje ayrıntıları' : 'Ayrıntılar' }}<span class="sr">: {{ e.title }}</span></a>
+                        <a class="more" [routerLink]="['/kayit', e.slug]"
+                          >{{
+                            e.kind === 'Post'
+                              ? 'Yazıyı oku'
+                              : e.kind === 'Job'
+                                ? 'Firmada üzerinde  çalıştığım projeler'
+                                : e.projects.length
+                                  ? 'Proje ayrıntıları'
+                                  : 'Ayrıntılar'
+                          }}<span class="sr">: {{ e.title }}</span></a
+                        >
                       }
                     </li>
                   }
@@ -154,7 +216,9 @@
         @for (s of skills(); track $index) {
           <div>
             <dt>{{ s.group }}</dt>
-            @for (item of s.items; track $index) { <dd>{{ item }}</dd> }
+            @for (item of s.items; track $index) {
+              <dd>{{ item }}</dd>
+            }
           </div>
         }
       </dl>

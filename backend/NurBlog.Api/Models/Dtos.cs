@@ -16,6 +16,6 @@ public record EntrySummary(int Id, string Slug, string Title, string Summary, En
 
 public record ProjectSummary(string Title, string? RepoUrl);
 
-public record ProfileInput(string? Skills, string? GitHubLinks);
+public record ProfileInput(string? About, string? Skills, string? GitHubLinks);
 
-public record ProfileView(string Skills, string[] GitHubLinks, bool HasCv);
+public record ProfileView(string About, string Skills, string[] GitHubLinks, bool HasCv);

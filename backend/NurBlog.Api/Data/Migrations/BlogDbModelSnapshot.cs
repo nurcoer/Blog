@@ -161,6 +161,11 @@ namespace NurBlog.Api.Data.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
+                    b.Property<string>("About")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
                     b.Property<string>("CvUrl")
                         .HasMaxLength(600)
                         .HasColumnType("nvarchar(600)");
