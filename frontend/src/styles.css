@@ -1,0 +1,28 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  --paper: #f5f7f8;
+  --ink: #13262c;
+  --muted: #55676d;
+  --hair: #cbd5d8;
+  --deep: #0d2a32;
+  --petrol: #0b6069;
+  --signal: #ff6b3d;
+  --signal-text: #b8360e;
+  --pad: clamp(20px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.5 'Archivo Variable', 'Segoe UI', sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: var(--pad); }
+a { color: var(--petrol); }
+:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; border-radius: 3px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px;
+  border: 1.5px solid var(--ink); border-radius: 6px; background: none; color: var(--ink);
+  font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+.btn.main { background: var(--signal-text); border-color: var(--signal-text); color: #fff; }
+.btn.main:hover { background: #8f2808; border-color: #8f2808; }
+.btn:disabled { opacity: 0.55; cursor: default; }

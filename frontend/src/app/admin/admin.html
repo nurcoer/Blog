@@ -1,0 +1,192 @@
+<header>
+  <div class="wrap">
+    <a class="brand" routerLink="/">NurBlog</a>
+    @if (view() === 'list' || view() === 'form' || view() === 'profile') {
+      <button type="button" class="link" (click)="signOut()">Çıkış yap</button>
+    }
+  </div>
+</header>
+
+<main class="wrap">
+  @switch (view()) {
+    @case ('loading') { <p role="status">Yükleniyor…</p> }
+    @case ('offline') {
+      <h1>Sunucuya ulaşılamıyor</h1>
+      <p>API'nin çalıştığından emin olup yeniden deneyin.</p>
+      <button class="btn" type="button" (click)="start()">Yeniden dene</button>
+    }
+    @case ('list') {
+      <div class="head">
+        <h1>Kayıtlar</h1>
+        <div class="actions">
+          <button class="btn" type="button" (click)="openProfile()">Yetkinlik, CV, GitHub</button>
+          <button class="btn main" type="button" (click)="edit(null)">Yeni kayıt</button>
+        </div>
+      </div>
+      @if (notice()) { <p class="ok" role="status">{{ notice() }}</p> }
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <ul class="rows">
+        @for (e of entries(); track e.id) {
+          <li>
+            <div>
+              <strong>{{ e.title }}</strong>
+              <span>{{ kindLabel[e.kind] }}, {{ years(e) || (e.date | date: 'd MMMM y') }}@if (e.development; as d) {, {{ developmentLabel[d].toLocaleLowerCase('tr') }}}@if (!e.isPublished) {, taslak}</span>
+            </div>
+            @if (confirming() === e.id) {
+              <button type="button" class="link danger" [disabled]="busy()" (click)="remove(e)">Kalıcı olarak sil</button>
+              <button type="button" class="link" (click)="confirming.set(null)">Vazgeç</button>
+            } @else {
+              <button type="button" class="link" (click)="edit(e)" [attr.aria-label]="e.title + ' kaydını düzenle'">Düzenle</button>
+              <button type="button" class="link" (click)="confirming.set(e.id)" [attr.aria-label]="e.title + ' kaydını sil'">Sil</button>
+            }
+          </li>
+        } @empty {
+          <li>Henüz kayıt yok. İlk oyununuzu "Yeni kayıt" ile ekleyin.</li>
+        }
+      </ul>
+    }
+    @case ('form') {
+      <h1>{{ editing() ? 'Kaydı düzenle' : 'Yeni kayıt' }}</h1>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset>
+          <legend>Tür</legend>
+          <div class="choices">
+            <label><input type="radio" formControlName="kind" value="Game" /> Oyun</label>
+            <label><input type="radio" formControlName="kind" value="Project" /> Proje</label>
+            <label><input type="radio" formControlName="kind" value="Post" /> Yazı</label>
+            <label><input type="radio" formControlName="kind" value="Job" /> Firma</label>
+            <label><input type="radio" formControlName="kind" value="School" /> Okul</label>
+            <label><input type="radio" formControlName="kind" value="Course" /> Kurs</label>
+            <label><input type="radio" formControlName="kind" value="Bootcamp" /> Bootcamp</label>
+            <label><input type="radio" formControlName="kind" value="Event" /> Etkinlik</label>
+          </div>
+        </fieldset>
+
+        <div class="pair">
+          <label>{{ form.value.kind === 'Job' ? 'Firma adı' : form.value.kind === 'School' ? 'Okul adı' : form.value.kind === 'Course' ? 'Kurs adı' : form.value.kind === 'Bootcamp' ? 'Bootcamp adı' : form.value.kind === 'Event' ? 'Etkinlik adı' : 'Başlık' }} <input type="text" formControlName="title" maxlength="140" required /></label>
+          <label>{{ form.value.kind === 'Job' ? 'İşe başlama' : form.value.kind === 'School' ? 'Mezuniyet' : listsProjects() ? 'Başlangıç' : 'Tarih' }} <input type="date" formControlName="date" required /></label>
+        </div>
+        @if (listsProjects()) {
+          <div class="pair">
+            <label>{{ form.value.kind === 'Job' ? 'Görev' : 'Düzenleyen kurum' }} <input type="text" formControlName="subtitle" maxlength="140" /></label>
+            <label>{{ form.value.kind === 'Job' ? 'Ayrılış' : 'Bitiş' }} <input type="date" formControlName="endDate" /></label>
+          </div>
+          <p class="hint">{{ form.value.kind === 'Job' ? 'Hâlâ çalışıyorsanız ayrılış tarihini boş bırakın.' : 'Bitiş tarihi isteğe bağlı.' }} Sitede yalnızca yıllar görünür.</p>
+        } @else if (form.value.kind === 'School') {
+          <label>Bölüm <input type="text" formControlName="subtitle" maxlength="140" /></label>
+          <p class="hint">Sitede yalnızca mezuniyet yılı görünür.</p>
+        } @else if (form.value.kind === 'Event') {
+          <label>Düzenleyen ya da yer <input type="text" formControlName="subtitle" maxlength="140" /></label>
+          <p class="hint">Sitede yalnızca yıl görünür.</p>
+        }
+        <label>Özet <textarea formControlName="summary" rows="2" maxlength="400"></textarea></label>
+
+        @if (listsProjects()) {
+          <fieldset formArrayName="projects">
+            <legend>{{ form.value.kind === 'Job' ? 'Bu firmada geliştirdiğiniz projeler' : 'Projeler' }}</legend>
+            @for (p of form.controls.projects.controls; track p; let i = $index) {
+              <div class="project" [formGroupName]="i">
+                <label>Proje adı <input type="text" formControlName="title" maxlength="140" required /></label>
+                <label>Teknolojiler <input type="text" formControlName="technologies" maxlength="300" placeholder="C#, Angular, SQL Server" /></label>
+                <label>GitHub adresi <input type="text" inputmode="url" formControlName="repoUrl" maxlength="300" placeholder="https://github.com/…" /></label>
+                <label>Proje içeriği <textarea formControlName="description" rows="5"></textarea></label>
+                <button type="button" class="link danger" (click)="form.controls.projects.removeAt(i)">Projeyi çıkar</button>
+              </div>
+            }
+            <button type="button" class="btn add" (click)="addProject()">Proje ekle</button>
+          </fieldset>
+        }
+
+        @if (launches()) {
+          <fieldset>
+            <legend>Nasıl geliştirildi?</legend>
+            <div class="choices">
+              <label><input type="radio" formControlName="development" value="Own" /> {{ developmentLabel.Own }}</label>
+              <label><input type="radio" formControlName="development" value="AiAssisted" /> {{ developmentLabel.AiAssisted }}</label>
+              <label><input type="radio" formControlName="development" value="" /> Belirtme</label>
+            </div>
+          </fieldset>
+          <label>GitHub adresi <input type="text" inputmode="url" formControlName="repoUrl" maxlength="300" placeholder="https://github.com/…" /></label>
+          <p class="hint">İsteğe bağlı. Yalnızca herkese açık depoları yazın; gizli depolar ziyaretçilere bulunamadı hatası verir.</p>
+          <fieldset>
+            <legend>Ziyaretçi tıklayınca ne açılsın?</legend>
+            <div class="choices">
+              <label><input type="radio" formControlName="source" value="upload" /> Yükleyeceğim dosya</label>
+              <label><input type="radio" formControlName="source" value="link" /> Başka bir adres</label>
+              <label><input type="radio" formControlName="source" value="none" /> Hiçbir şey, yalnızca görselleri göster</label>
+            </div>
+            @if (form.controls.source.value === 'upload') {
+              <label>Oyun ya da proje dosyası <input #package type="file" accept=".html,.htm,.zip" /></label>
+              <p class="hint">
+                Tek bir .html ya da içinde index.html olan bir .zip, en fazla 300 MB.
+                @if (isHosted(editing()?.launchUrl ?? null)) { Şu an bir dosya yüklü, yenisini seçerseniz onun yerine geçer. }
+              </p>
+            } @else if (form.controls.source.value === 'link') {
+              <label>Adres <input type="url" formControlName="externalUrl" placeholder="https://" /></label>
+            }
+          </fieldset>
+        }
+
+        @if (!listsProjects() && form.value.kind !== 'School') {
+          <label>Kapak görseli <input #cover type="file" accept=".png,.jpg,.jpeg,.webp,.gif" /></label>
+          <p class="hint">İsteğe bağlı. 16:10 oranında bir ekran görüntüsü en iyi sonucu verir.</p>
+          <label>Diğer görseller <input #images type="file" accept=".png,.jpg,.jpeg,.webp,.gif" multiple /></label>
+          <p class="hint">İsteğe bağlı, birden fazla seçebilirsiniz. Kapağın altında küçük görseller olarak sıralanır.</p>
+          @if (editing()?.images?.length) {
+            <ul class="shots">
+              @for (url of editing()!.images; track url) {
+                <li><img [src]="url" alt="" /><button type="button" class="link danger" [disabled]="busy()" (click)="removeImage(url)" [attr.aria-label]="$index + 1 + '. görseli sil'">Sil</button></li>
+              }
+            </ul>
+          }
+        }
+
+        <label>{{ form.controls.kind.value === 'Post' ? 'Yazı' : 'Ayrıntılar (isteğe bağlı)' }}
+          <textarea formControlName="body" rows="12"></textarea></label>
+        <p class="hint">Markdown kullanabilirsiniz: ## ara başlık, **kalın**, [bağlantı](https://…).</p>
+
+        <label>Etiketler <input type="text" formControlName="tags" maxlength="200" placeholder="bulmaca, unity" /></label>
+        <label class="check"><input type="checkbox" formControlName="isPublished" /> Çizelgede yayınla</label>
+
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+        <div class="actions">
+          <button class="btn main" type="submit" [disabled]="busy()">{{ busy() ? 'Kaydediliyor…' : 'Kaydet' }}</button>
+          <button class="link" type="button" (click)="cancel()">Vazgeç</button>
+        </div>
+      </form>
+    }
+    @case ('profile') {
+      <h1>Yetkinlik, CV ve GitHub</h1>
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <label>Yetkinlikler <textarea formControlName="skills" rows="7" placeholder="Backend: C#, .NET, SQL Server"></textarea></label>
+        <p class="hint">Her satıra bir grup yazın: önce grup adı ve iki nokta, sonra virgülle ayrılmış yetkinlikler.</p>
+        <label>GitHub adresleri <textarea formControlName="gitHubLinks" rows="4" placeholder="https://github.com/kullanici"></textarea></label>
+        <p class="hint">Her satıra bir adres. Profiliniz ya da tek tek depolar olabilir.</p>
+        <label>CV <input #cv type="file" accept=".pdf" /></label>
+        <p class="hint">PDF olmalı. CV'yi siteye giren herkes açabilir; telefon ve ev adresi gibi bilgileri çıkarmayı düşünün.</p>
+        @if (profile()?.hasCv) {
+          <div class="actions">
+            <a href="/api/cv" target="_blank" rel="noopener">Yüklü CV'yi aç</a>
+            <button type="button" class="link danger" [disabled]="busy()" (click)="removeCv()">CV'yi kaldır</button>
+          </div>
+        }
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+        <div class="actions">
+          <button class="btn main" type="submit" [disabled]="busy()">{{ busy() ? 'Kaydediliyor…' : 'Kaydet' }}</button>
+          <button class="link" type="button" (click)="cancel()">Vazgeç</button>
+        </div>
+      </form>
+    }
+    @default {
+      <h1>{{ view() === 'setup' ? 'Yönetici parolası belirleyin' : 'Yönetim girişi' }}</h1>
+      <form (submit)="$event.preventDefault(); signIn()" class="narrow">
+        <label>Parola
+          <input type="password" name="password" [formControl]="password" [autocomplete]="view() === 'setup' ? 'new-password' : 'current-password'" required />
+        </label>
+        @if (view() === 'setup') { <p class="hint">En az 10 karakter. Kayıt eklemek için bu parolayı kullanacaksınız.</p> }
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+        <button class="btn main" type="submit" [disabled]="busy()">{{ view() === 'setup' ? 'Parolayı kaydet' : 'Giriş yap' }}</button>
+      </form>
+    }
+  }
+</main>

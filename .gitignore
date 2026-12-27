@@ -1,0 +1,9 @@
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+App_Data/
+yayin/
+.vs/
+*.user
